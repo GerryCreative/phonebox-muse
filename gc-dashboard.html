@@ -1,0 +1,33 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;background:#050510;color:#fff;font-family:system-ui;padding:14px}
+h2{margin:4px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.card{background:linear-gradient(160deg,#17172b,#0d0d1d);border:1px solid #1E5BFF55;border-radius:20px;padding:14px;min-height:70vh}
+.card h3{margin:0 0 10px;color:#7fb0ff}.item{background:#ffffff12;border-radius:14px;padding:10px;margin:8px 0}
+.bar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#120178,#1E5BFF)}
+.big{font-size:34px;font-weight:800}.muted{opacity:.75;font-size:13px}
+</style></head><body>
+<h2>Gerry Creative</h2>
+<div class="grid">
+<section class="card"><h3>Pedidos</h3><div id="pedidos">Cargando…</div></section>
+<section class="card"><h3>Filamento bajo</h3><div id="filamento">Cargando…</div></section>
+<section class="card"><h3>Ventas</h3><div id="ventas">Cargando…</div></section>
+</div>
+<script>
+const SID='1Tb5okDt--hT_BTfzbghUOjp2fvmfMRlkSzRTHUCJ9DI';
+async function csv(gid){let t=await(await fetch(`https://docs.google.com/spreadsheets/d/${SID}/export?format=csv&gid=${gid}`)).text();
+return t.trim().split('\n').map(r=>r.split(',').map(c=>c.replace(/^"|"$/g,'')))}
+async function load(){
+ try{
+  let p=await csv(1309947373);
+  pedidos.innerHTML=p.slice(1).filter(r=>r.join('').trim()).slice(0,8).map(r=>`<div class="item"><b>${r[1]||r[0]||'Pedido'}</b><div class="muted">${r.slice(2,6).join(' · ')}</div></div>`).join('')||'Sin pedidos';
+  let f=await csv(710096515);
+  let rows=f.slice(1).map(r=>[r[0],parseFloat((r[2]||'').replace(/[^0-9.]/g,''))]).filter(x=>x[0]&&!isNaN(x[1])).sort((a,b)=>a[1]-b[1]).slice(0,8);
+  filamento.innerHTML=rows.map(x=>`<div class="item"><b>${x[0]}</b> · ${x[1]} g<div class="bar"><i style="width:${Math.min(100,x[1]/10)}%"></i></div></div>`).join('');
+  let v=await csv(0);
+  let total=v.slice(1).reduce((s,r)=>s+(parseFloat((r[3]||r[2]||'').replace(/[^0-9.]/g,''))||0),0);
+  ventas.innerHTML=`<div class="big">$${total.toLocaleString('es-MX')}</div><div class="muted">en ventas registradas</div>`+
+   v.slice(1).filter(r=>r.join('').trim()).slice(-6).reverse().map(r=>`<div class="item">${r.slice(0,4).join(' · ')}</div>`).join('');
+ }catch(e){pedidos.textContent='No pude cargar datos';}
+}
+load();setInterval(load,60000);
+</script></body></html>
