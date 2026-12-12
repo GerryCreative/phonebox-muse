@@ -1,0 +1,22 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#1E5BFF66,#000);color:#fff;font-family:system-ui;overflow:hidden}
+#wrap{text-align:center;cursor:pointer}#avatar{width:min(72vw,72vh);height:min(72vw,72vh);object-fit:cover;border-radius:50%;box-shadow:0 0 50px #1E5BFF;transition:transform .25s}
+#wrap:active #avatar{transform:scale(1.12) rotate(-3deg)}
+#bubble{position:absolute;top:6%;left:5%;right:5%;background:#fff;color:#120178;border-radius:18px;padding:10px;font-weight:700;font-size:15px;opacity:0;transition:opacity .25s}
+#bubble.show{opacity:1}small{opacity:.85}
+</style></head><body>
+<div id="bubble">¡Hola, Gerry!</div>
+<div id="wrap" onclick="react()">
+<video id="avatar" src="https://raw.githubusercontent.com/GerryCreative/phonebox-muse/main/avatar.mp4" autoplay muted loop playsinline></video>
+<div><b>Muse</b><br><small>Tócame</small></div></div>
+<script>
+let msgs=["¡Hola, Gerry! ¿Qué hacemos?","Tócame otra vez y te llevo a Gerry Creative","Pedidos, filamento y ventas están en la siguiente ventana","¿Ponemos música chida? Desliza a Música"];
+let i=0;
+function react(){
+  let b=document.getElementById('bubble');
+  if(i===1 && window.phonebox && phonebox.goto){phonebox.goto('Gerry Creative');}
+  b.textContent=msgs[i%msgs.length]; b.classList.add('show');
+  try{let u=new SpeechSynthesisUtterance(b.textContent);u.lang='es-MX';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+  i++; setTimeout(()=>b.classList.remove('show'),3500);
+}
+</script></body></html>
