@@ -22,7 +22,7 @@ async function load(){
  <div class="muted">Ventas ${money(x.v)}</div><div class="bar"><i class="green" style="width:${x.v/mv*100}%"></i></div>
  <div class="muted">Gastos ${money(x.g)}</div><div class="bar"><i class="red" style="width:${x.g/mv*100}%"></i></div>`}).join('')+
  gastos.slice().reverse().map(r=>`<div class="row"><span>${r[2]}</span><b>${money(+r[3]||0)}</b></div>`).join('');
- let total=ventas.reduce((s,r)=>s+(+r[5]||0),0), gast=gastos.reduce((s,r)=>s+(+r[3]||0),0);
+ let total=ventas.reduce((s,r)=>s+(+r[5]||0),0), gast=gastos.reduce((s,r)=>s+(+r[3]||0),0), costo=ventas.reduce((s,r)=>s+(+r[8]||0),0);
  let parts=[['Sueldo',20,'blue'],['Servicios',18,'amber'],['Reinversión',22,'purple'],['Ganancia',40,'green']];
  let reinv=total*.22, exceso=Math.max(0,gast-reinv);
  reparto.innerHTML=`<div class="muted">Efectivo cobrado en el periodo</div><div class="big">${money(total)}</div>`+
@@ -30,7 +30,7 @@ async function load(){
   if(p[0]==='Reinversión')nota=` · gastos ${money(gast)} salen de aquí, quedan ${money(monto-gast)}`;
   if(p[0]==='Servicios'&&exceso>0)nota=` · colchón usado ${money(exceso)}, quedan ${money(monto-exceso)}`;
   return `<div class="row"><span>${p[0]} ${p[1]}%</span><b>${money(monto)}</b></div><div class="bar"><i class="${p[2]}" style="width:${p[1]}%"></i></div><div class="muted">${nota}</div>`}).join('')+
- `<div class="muted">Noviembre + diciembre se cuentan como un solo periodo, cuadre a fin de diciembre.</div>`;
+ `<div class="row"><span>Queda en caja tras gastos</span><b>${money(total-gast)}</b></div><div class="muted">Utilidad neta real: ${money(total-gast-costo)} = ${money(total-gast)} en caja menos ${money(costo)} de costo de producción ya pagado. Noviembre + diciembre, un solo periodo.</div>`;
 }
 load();setInterval(load,60000);
 </script></body></html>
