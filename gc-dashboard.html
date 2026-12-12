@@ -29,5 +29,18 @@ async function load(){
    v.slice(1).filter(r=>r.join('').trim()).slice(-6).reverse().map(r=>`<div class="item">${r.slice(0,4).join(' · ')}</div>`).join('');
  }catch(e){pedidos.textContent='No pude cargar datos';}
 }
+
+function renderPush(d){
+ try{
+  let push=(d&&d.push)||d||{};
+  let get=k=>{let v=push[k]; return typeof v==='string'?v:(v&&v.value)||''};
+  let ped=get('pedidos'), fil=get('filamento'), ven=get('ventas');
+  if(ped) pedidos.innerHTML=ped.split('\n').filter(Boolean).map(x=>`<div class="item">${x}</div>`).join('');
+  if(fil) filamento.innerHTML=fil.split('\n').filter(Boolean).map(x=>{let m=x.match(/(\d+)\s*g/);let g=m?+m[1]:0;return `<div class="item"><b>${x}</b><div class="bar"><i style="width:${Math.min(100,g/10)}%"></i></div></div>`}).join('');
+  if(ven) ventas.innerHTML=`<div class="big">${ven.split('\n')[0]}</div>`+ven.split('\n').slice(1).map(x=>`<div class="item">${x}</div>`).join('');
+ }catch(e){}
+}
+if(window.phonebox){phonebox.on('push',renderPush);renderPush(phonebox.data)}
 load();setInterval(load,60000);
+
 </script></body></html>
