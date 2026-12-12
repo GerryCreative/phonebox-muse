@@ -1,0 +1,45 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;background:#050510;color:#fff;font-family:system-ui;padding:14px}
+h2{margin:4px 0 12px}.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{background:linear-gradient(160deg,#17172b,#0d0d1d);border:1px solid #1E5BFF55;border-radius:20px;padding:14px;height:auto;max-height:none;overflow-y:auto;touch-action:pan-y;scrollbar-width:thin}
+.card h3{margin:0 0 10px;color:#7fb0ff}.item{background:#ffffff12;border-radius:14px;padding:10px;margin:8px 0}
+.bar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#120178,#1E5BFF)}.bar i.low{background:linear-gradient(90deg,#7f1d1d,#ef4444)}.bar i.mid{background:linear-gradient(90deg,#92400e,#f59e0b)}.bar i.ok{background:linear-gradient(90deg,#14532d,#22c55e)}
+.big{font-size:34px;font-weight:800}.muted{opacity:.75;font-size:13px}
+</style><title>Gerry Creative</title></head><body>
+<h2>Gerry Creative</h2>
+<div class="grid">
+<section class="card"><h3>Pedidos</h3><div id="pedidos">Cargando…</div></section>
+<section class="card"><h3>Stock de filamento</h3><div id="filamento">Cargando…</div></section>
+<section class="card"><h3>Ventas</h3><div id="ventas">Cargando…</div></section>
+</div>
+<script>
+const SID='1Tb5okDt--hT_BTfzbghUOjp2fvmfMRlkSzRTHUCJ9DI';
+let DATA=null;async function csv(gid){if(!DATA)DATA=await(await fetch('https://gerrycreative.github.io/phonebox-muse/data.json')).json();return gid===1309947373?DATA.pedidos:gid===710096515?DATA.filamento:DATA.ventas}
+async function load(){
+ try{
+  let p=await csv(1309947373);
+  pedidos.innerHTML=p.slice(1).filter(r=>r.join('').trim()).map(r=>`<div class="item"><b>${r[3]}</b> · ${r[4]} · ${r[5]}<div class="muted">${r[10]||''} · saldo $${r[8]||0}</div><div class="bar"><i class="${/listo|entregado/i.test(r[10]||'')?'ok':/imprimiendo/i.test(r[10]||'')?'mid':'low'}" style="width:${/entregado/i.test(r[10]||'')?100:/listo/i.test(r[10]||'')?85:/imprimiendo/i.test(r[10]||'')?50:20}%"></i></div></div>`).join('')||'Sin pedidos';
+  let f=await csv(710096515);
+  let rows=f.slice(1).map(r=>[r[0],parseFloat((r[4]||'').replace(/[^0-9.]/g,''))]).filter(x=>x[0]&&!isNaN(x[1])).sort((a,b)=>a[1]-b[1]);
+  filamento.innerHTML=rows.map(x=>`<div class="item"><b>${x[0]}</b> · ${x[1]} g <span class="muted">${Math.round(x[1]/10)}%</span><div class="bar"><i class="${x[1]<=150?'low':x[1]<=300?'mid':'ok'}" style="width:${Math.min(100,x[1]/10)}%"></i></div></div>`).join('');
+  let v=await csv(0);
+  let total=v.slice(1).reduce((s,r)=>s+(parseFloat((r[5]||'').replace(/[^0-9.]/g,''))||0),0);
+  ventas.innerHTML=`<div class="big">$${total.toLocaleString('es-MX')}</div><div class="muted">en ventas registradas</div>`+
+   v.slice(1).filter(r=>r.join('').trim()).slice(-6).reverse().map(r=>`<div class="item"><b>$${r[5]}</b> · ${r[2]}<div class="muted">${r[1]} · ${r[7]||r[6]||''}</div></div>`).join('');
+ }catch(e){pedidos.textContent='No pude cargar datos';}
+}
+
+function renderPush(d){
+ try{
+  let push=(d&&d.push)||d||{};
+  let get=k=>{let v=push[k]; return typeof v==='string'?v:(v&&v.value)||''};
+  let ped=get('pedidos'), fil=get('filamento'), ven=get('ventas');
+  if(ped) pedidos.innerHTML=ped.split('\n').filter(Boolean).map(x=>`<div class="item">${x}</div>`).join('');
+  if(fil) filamento.innerHTML=fil.split('\n').filter(Boolean).map(x=>{let m=x.match(/(\d+)\s*g/);let g=m?+m[1]:0;return `<div class="item"><b>${x}</b><div class="bar"><i style="width:${Math.min(100,g/10)}%"></i></div></div>`}).join('');
+  if(ven) ventas.innerHTML=`<div class="big">${ven.split('\n')[0]}</div>`+ven.split('\n').slice(1).map(x=>`<div class="item">${x}</div>`).join('');
+ }catch(e){}
+}
+if(window.phonebox){phonebox.on('push',renderPush);renderPush(phonebox.data)}
+load();setInterval(load,60000);
+
+</script></body></html>
