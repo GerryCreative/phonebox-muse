@@ -16,7 +16,7 @@ h2{margin:4px 0 2px}.fecha{opacity:.75;font-size:13px;margin-bottom:12px}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function load(){
  try{
-  const d=await(await fetch('resumen.json?t='+Date.now())).json();
+  const d=await(await fetch('resumen.json?t='+Date.now(),{cache:'no-store'})).json();
   fecha.textContent=d.fecha+(d.actualizado?' · actualizado '+d.actualizado:'');
   let h='';
   if(d.novedades)h+='<section class="card"><h3>Novedades</h3><div class="item">'+esc(d.novedades)+'</div></section>';
@@ -35,5 +35,6 @@ async function load(){
   if(!contenido.innerHTML)contenido.innerHTML='<div class="item">No se pudo cargar el resumen. Revisa la conexión.</div>';
  }
 }
-load();setInterval(load,5*60*1000);
+load();setInterval(load,60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 </script></body></html>
