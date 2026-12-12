@@ -14,9 +14,9 @@ let msgs=["¡Hola, Gerry! ¿Qué hacemos?","Tócame otra vez y te llevo a Gerry 
 let i=0;
 function react(){
   let b=document.getElementById('bubble');
-  if(i===1 && window.phonebox && phonebox.goto){phonebox.goto('Gerry Creative');}
+  if(i===2 && window.phonebox && phonebox.goto){try{phonebox.goto('Gerry Creative')}catch(e){}}
   b.textContent=msgs[i%msgs.length]; b.classList.add('show');
   try{let u=new SpeechSynthesisUtterance(b.textContent);u.lang='es-MX';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
-  i++; setTimeout(()=>b.classList.remove('show'),3500);
+  try{navigator.vibrate&&navigator.vibrate(60)}catch(e){} document.getElementById('avatar').style.transform='scale(1.15) rotate(-3deg)'; setTimeout(()=>document.getElementById('avatar').style.transform='',300); i++; clearTimeout(window._bt); window._bt=setTimeout(()=>b.classList.remove('show'),4000);
 }
 </script></body></html>
