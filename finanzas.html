@@ -1,0 +1,38 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+body{margin:0;background:#050510;color:#fff;font-family:system-ui;padding:14px}h2{margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:linear-gradient(160deg,#17172b,#0d0d1d);border:1px solid #1E5BFF55;border-radius:20px;padding:14px;height:80vh;overflow-y:auto;touch-action:pan-y}
+h3{color:#7fb0ff;margin:0 0 10px}.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #ffffff18}
+.big{font-size:30px;font-weight:800}.bar{height:12px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%}
+.blue{background:linear-gradient(90deg,#120178,#1E5BFF)}.green{background:linear-gradient(90deg,#14532d,#22c55e)}.red{background:linear-gradient(90deg,#7f1d1d,#ef4444)}.amber{background:linear-gradient(90deg,#92400e,#f59e0b)}
+.muted{opacity:.75;font-size:13px}.neg{color:#f87171}.pos{color:#4ade80}
+</style></head><body><h2>Estado de resultados y resumen mensual</h2>
+<div class="grid"><section class="card"><h3>Estado de resultados</h3><div id="estado">Cargando…</div></section>
+<section class="card"><h3>Resumen mensual</h3><div id="resumen">Cargando…</div></section></div>
+<script>
+const money=n=>'$'+Math.round(n).toLocaleString('es-MX');
+async function load(){
+ let d=await(await fetch('https://gerrycreative.github.io/phonebox-muse/data.json?v='+Date.now())).json();
+ let ventas=d.ventas.slice(1), gastos=(d.gastos||[]).slice(1);
+ let ing=ventas.reduce((s,r)=>s+(+r[5]||0),0), costo=ventas.reduce((s,r)=>s+(+r[8]||0),0);
+ let bruta=ing-costo, gast=gastos.reduce((s,r)=>s+(+r[3]||0),0), neta=bruta-gast;
+ let max=Math.max(ing,1);
+ estado.innerHTML=`
+ <div class="muted">Ingresos por ventas</div><div class="big">${money(ing)}</div><div class="bar"><i class="blue" style="width:100%"></i></div>
+ <div class="row"><span>(-) Costo de producción</span><b>${money(costo)}</b></div><div class="bar"><i class="amber" style="width:${costo/max*100}%"></i></div>
+ <div class="row"><span>Utilidad bruta</span><b class="pos">${money(bruta)}</b></div><div class="bar"><i class="green" style="width:${Math.max(0,bruta/max*100)}%"></i></div>
+ <div class="row"><span>(-) Gastos operativos</span><b>${money(gast)}</b></div><div class="bar"><i class="red" style="width:${gast/max*100}%"></i></div>
+ <div class="muted">Utilidad neta</div><div class="big ${neta<0?'neg':'pos'}">${money(neta)}</div>
+ <div class="bar"><i class="${neta<0?'red':'green'}" style="width:${Math.abs(neta)/max*100}%"></i></div>
+ <div class="muted">Margen neto ${ing?Math.round(neta/ing*100):0}% sobre ventas</div>`;
+ let meses={};
+ ventas.forEach(r=>{let m=(r[1]||'').slice(0,7);meses[m]=meses[m]||{v:0,c:0,g:0,p:0};meses[m].v+=+r[5]||0;meses[m].c+=+r[8]||0;meses[m].p+=+r[3]||0});
+ gastos.forEach(r=>{let m=(r[1]||'').slice(0,7);meses[m]=meses[m]||{v:0,c:0,g:0,p:0};meses[m].g+=+r[3]||0});
+ let mv=Math.max(...Object.values(meses).map(x=>x.v),1);
+ resumen.innerHTML=Object.keys(meses).sort().map(m=>{let x=meses[m],n=x.v-x.c-x.g;return `
+ <div class="row"><b>${m}</b><span>${x.p} piezas</span></div>
+ <div class="muted">Ventas ${money(x.v)}</div><div class="bar"><i class="blue" style="width:${x.v/mv*100}%"></i></div>
+ <div class="muted">Gastos ${money(x.g)} · Costo ${money(x.c)}</div><div class="bar"><i class="red" style="width:${(x.g+x.c)/mv*100}%"></i></div>
+ <div class="row"><span>Utilidad neta</span><b class="${n<0?'neg':'pos'}">${money(n)}</b></div>`}).join('');
+}
+load();setInterval(load,60000);
+</script></body></html>
