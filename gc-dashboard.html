@@ -14,8 +14,7 @@ h2{margin:4px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12
 </div>
 <script>
 const SID='1Tb5okDt--hT_BTfzbghUOjp2fvmfMRlkSzRTHUCJ9DI';
-async function csv(gid){let t=await(await fetch(`https://docs.google.com/spreadsheets/d/${SID}/export?format=csv&gid=${gid}`)).text();
-return t.trim().split('\n').map(r=>r.split(',').map(c=>c.replace(/^"|"$/g,'')))}
+let DATA=null;async function csv(gid){if(!DATA)DATA=await(await fetch('https://gerrycreative.github.io/phonebox-muse/data.json')).json();return gid===1309947373?DATA.pedidos:gid===710096515?DATA.filamento:DATA.ventas}
 async function load(){
  try{
   let p=await csv(1309947373);
