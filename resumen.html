@@ -1,0 +1,39 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resumen diario — Gerry Creative</title><style>
+body{margin:0;background:#050510;color:#fff;font-family:system-ui;padding:14px 14px 40px}
+h2{margin:4px 0 2px}.fecha{opacity:.75;font-size:13px;margin-bottom:12px}
+.card{background:linear-gradient(160deg,#17172b,#0d0d1d);border:1px solid #1E5BFF55;border-radius:20px;padding:14px;margin:12px 0}
+.card h3{margin:0 0 10px;color:#7fb0ff}
+.item{background:#ffffff12;border-radius:14px;padding:10px;margin:8px 0;line-height:1.35}
+.num{color:#7fb0ff;font-weight:800;margin-right:6px}
+.grupo{opacity:.75;font-size:13px;font-weight:700;margin:12px 0 4px;text-transform:uppercase;letter-spacing:.5px}
+.muted{opacity:.75;font-size:13px}
+</style></head><body>
+<h2>Resumen diario</h2>
+<div class="fecha" id="fecha">Cargando…</div>
+<div id="contenido"></div>
+<script>
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function load(){
+ try{
+  const d=await(await fetch('resumen.json?t='+Date.now())).json();
+  fecha.textContent=d.fecha+(d.actualizado?' · actualizado '+d.actualizado:'');
+  let h='';
+  if(d.novedades)h+='<section class="card"><h3>Novedades</h3><div class="item">'+esc(d.novedades)+'</div></section>';
+  if(d.pedido)h+='<section class="card"><h3>Pedido pendiente</h3><div class="item">'+esc(d.pedido)+'</div></section>';
+  const ll=d.ideas_llaveros||[],ga=d.ideas_gadgets||[];
+  if(ll.length||ga.length){
+   h+='<section class="card"><h3>Ideas pendientes ('+(ll.length+ga.length)+')</h3>';
+   if(ll.length){h+='<div class="grupo">Llaveros</div>'+ll.map((t,i)=>'<div class="item"><span class="num">'+(i+1)+'.</span>'+esc(t)+'</div>').join('')}
+   if(ga.length){h+='<div class="grupo">Gadgets</div>'+ga.map((t,i)=>'<div class="item"><span class="num">'+(ll.length+i+1)+'.</span>'+esc(t)+'</div>').join('')}
+   h+='</section>';
+  }
+  const v=d.videos||[];
+  if(v.length)h+='<section class="card"><h3>Videos pendientes ('+v.length+')</h3>'+v.map((t,i)=>'<div class="item"><span class="num">'+(i+1)+'.</span>'+esc(t)+'</div>').join('')+'</section>';
+  contenido.innerHTML=h||'<div class="item">Sin resumen todavía.</div>';
+ }catch(e){
+  if(!contenido.innerHTML)contenido.innerHTML='<div class="item">No se pudo cargar el resumen. Revisa la conexión.</div>';
+ }
+}
+load();setInterval(load,5*60*1000);
+</script></body></html>
