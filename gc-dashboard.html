@@ -9,7 +9,7 @@ h2{margin:4px 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12
 <h2>Gerry Creative</h2>
 <div class="grid">
 <section class="card"><h3>Pedidos</h3><div id="pedidos">Cargando…</div></section>
-<section class="card"><h3>Filamento bajo</h3><div id="filamento">Cargando…</div></section>
+<section class="card"><h3>Stock de filamento</h3><div id="filamento">Cargando…</div></section>
 <section class="card"><h3>Ventas</h3><div id="ventas">Cargando…</div></section>
 </div>
 <script>
@@ -20,7 +20,7 @@ async function load(){
   let p=await csv(1309947373);
   pedidos.innerHTML=p.slice(1).filter(r=>r.join('').trim()).map(r=>`<div class="item"><b>${r[3]}</b> · ${r[4]} · ${r[5]}<div class="muted">${r[10]||''} · saldo $${r[8]||0}</div><div class="bar"><i class="${/listo|entregado/i.test(r[10]||'')?'ok':/imprimiendo/i.test(r[10]||'')?'mid':'low'}" style="width:${/entregado/i.test(r[10]||'')?100:/listo/i.test(r[10]||'')?85:/imprimiendo/i.test(r[10]||'')?50:20}%"></i></div></div>`).join('')||'Sin pedidos';
   let f=await csv(710096515);
-  let rows=f.slice(1).map(r=>[r[0],parseFloat((r[4]||'').replace(/[^0-9.]/g,''))]).filter(x=>x[0]&&!isNaN(x[1])).sort((a,b)=>a[1]-b[1]).slice(0,8);
+  let rows=f.slice(1).map(r=>[r[0],parseFloat((r[4]||'').replace(/[^0-9.]/g,''))]).filter(x=>x[0]&&!isNaN(x[1])).sort((a,b)=>a[1]-b[1]);
   filamento.innerHTML=rows.map(x=>`<div class="item"><b>${x[0]}</b> · ${x[1]} g <span class="muted">${Math.round(x[1]/10)}%</span><div class="bar"><i class="${x[1]<=150?'low':x[1]<=300?'mid':'ok'}" style="width:${Math.min(100,x[1]/10)}%"></i></div></div>`).join('');
   let v=await csv(0);
   let total=v.slice(1).reduce((s,r)=>s+(parseFloat((r[5]||'').replace(/[^0-9.]/g,''))||0),0);
