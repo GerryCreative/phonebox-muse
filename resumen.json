@@ -1,20 +1,21 @@
 {
-  "fecha": "viernes 1 ene 2027",
-  "actualizado": "2027-01-01 08:00",
-  "novedades": "¡Feliz año, Gerry! Sin publicación nueva hoy en ninguna red. El dato curioso del PLA del 30 dic va en Facebook en 26 views, 1 reacción y 2 compartidas; en Instagram sigue en 0 likes y 0 comentarios, con 47 seguidores. TikTok sigue igual: 74 videos, 471 seguidores y 3,641 likes, con el recopilatorio #2026recap como lo más reciente. Hoy toca la publicación programada de llaveros Avengers Doomsday: en Facebook a las 14:00 y en Instagram en la noche, y yo verifico que salga. Las 10 ideas navideñas siguen presentadas (rotaron el 26 dic, todavía no toca rotar).",
+  "fecha": "sábado 2 ene 2027",
+  "actualizado": "2027-01-02 08:00",
+  "novedades": "¡Buenos días, Gerry! Sí salió la publicación de ayer: llaveros Avengers Doomsday para Reyes en Facebook (1 ene 14:00, 37 views, 1 reacción y 3 compartidas) y en Instagram (0 likes y 0 comentarios por ahora, 47 seguidores). El dato curioso del PLA del 30 dic va en Facebook en 27 views, 1 reacción y 2 compartidas. TikTok sigue igual: 74 videos, 471 seguidores y 3,641 likes, sin video nuevo. Hoy roté las ideas: pasaron 7 días con las 10 navideñas sin hacer ninguna, así que salen y entran las siguientes de la reserva (vuelta completa: el set de posavasos copo de nieve y de regreso las de arriba, escudos Hogwarts, Spider-Man, GTA 6 y demás). La siguiente publicación programada es el lunes 4 ene 14:00, llaveros con forma personalizada.",
   "pedido": "Karen: 3 cortadores de galleta de jengibre en Galaxy Black, ya pagados completos ($120, saldo $0), estado Listo, solo falta entregar. ¿Ya se los entregaste?",
-  "ideas_llaveros": [],
+  "ideas_llaveros": [
+    "Llaveros de escudos de las 4 casas de Hogwarts",
+    "Llaveros inspirados en Spider-Man (máscara, logo de la araña, lanzatelarañas)",
+    "Llaveros inspirados en GTA 6 (Vice City / Leonida)",
+    "Snitch dorada",
+    "Llavero del yo-yo o de la máscara roja con lunares",
+    "Aretes o anillo Miraculous como llavero o dije",
+    "Llaveros inspirados en Jumanji (dado, brújula o pieza de juego)",
+    "Adornos navideños personalizados con nombre",
+    "Adornos navideños en espiral en PLA silk dorado"
+  ],
   "ideas_gadgets": [
-    "Dumplings navideños fidget (Santa, Rodolfo y muñeco de nieve)",
-    "Santa Switch Fidget (Santa con sombrero que hace click)",
-    "Mini árbol navideño con luz LED",
-    "Gorro de Santa plegable fidget",
-    "Corona navideña con engranajes (Wreath Gear Fidget)",
-    "Caja rompecabezas para tarjeta de regalo (intercambio navideño)",
-    "Reno LED con clip para el árbol",
-    "Calendario de adviento cuenta regresiva con reno",
-    "Árbol navideño giroscopio (Christmas Tree Gyro fidget)",
-    "Árbol navideño fidget (passthrough, con espiral)"
+    "Set de posavasos copo de nieve entrelazados con base"
   ],
   "videos": [
     "Llaveros escudos Hogwarts (prueba)",
